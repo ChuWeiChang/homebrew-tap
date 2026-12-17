@@ -7,6 +7,8 @@ cask "leetcode-autocomplete-safari" do
   desc "Autocomplete snippets for LeetCode's code editor in Safari"
   homepage "https://github.com/ChuWeiChang/leetcode-autocomplete-safari"
 
+  depends_on :macos
+
   app "LeetCodeAutocomplete.app"
 
   caveats <<~EOS
