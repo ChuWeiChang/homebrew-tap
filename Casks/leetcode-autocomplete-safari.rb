@@ -11,9 +11,7 @@ cask "leetcode-autocomplete-safari" do
 
   app "LeetCodeAutocomplete.app"
 
-  caveats <<~EOS
-    This app isn't notarized. The first time you open it, macOS will block it:
-    go to System Settings > Privacy & Security and click "Open Anyway".
-    Then enable the extension in Safari > Settings > Extensions.
-  EOS
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-d", "com.apple.quarantine", "{{appdir}}/LeetCodeAutocomplete.app"]
+  end
 end
